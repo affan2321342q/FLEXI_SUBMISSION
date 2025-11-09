@@ -1,13 +1,28 @@
-const asyncHandler = require('express-async-handler');
-const Course = require('../models/Course');
-const User = require('../models/User');
-const Progress = require('../models/Progress');
+import asyncHandler from 'express-async-handler';
+import Course from '../models/Course.js';
+import User from '../models/User.js';
+import Progress from '../models/Progress.js';
 
 // @desc    Get all courses
 // @route   GET /api/courses
 // @access  Public
 const getCourses = asyncHandler(async (req, res) => {
-  const courses = await Course.find({}).populate('instructor', 'name email');
+  const { category, level, search } = req.query;
+  const query = {};
+
+  if (category) {
+    query.category = category;
+  }
+
+  if (level) {
+    query.level = level;
+  }
+
+  if (search) {
+    query.title = { $regex: search, $options: "i" };
+  }
+
+  const courses = await Course.find(query).populate("instructor", "name email");
   res.json(courses);
 });
 
@@ -141,7 +156,7 @@ const enrollCourse = asyncHandler(async (req, res) => {
   }
 });
 
-module.exports = {
+export {
   getCourses,
   getCourseById,
   createCourse,

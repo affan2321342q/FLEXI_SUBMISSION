@@ -1,12 +1,13 @@
-const express = require('express');
-const router = express.Router();
-const {
+import express from 'express';
+import { 
   getCourseProgress,
   markLessonComplete,
   getMyCoursesProgress,
   resetCourseProgress,
-} = require('../controllers/progressController');
-const { protect } = require('../middleware/authMiddleware');
+} from '../controllers/progressController.js';
+import { protect } from '../middleware/authMiddleware.js';
+
+const router = express.Router();
 
 router.get('/my-courses', protect, getMyCoursesProgress);
 router.route('/:courseId')
@@ -14,4 +15,4 @@ router.route('/:courseId')
   .delete(protect, resetCourseProgress);
 router.post('/:courseId/lesson/:lessonId', protect, markLessonComplete);
 
-module.exports = router;
+export default router;

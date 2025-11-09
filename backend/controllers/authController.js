@@ -1,11 +1,11 @@
-const asyncHandler = require('express-async-handler');
-const User = require('../models/User');
-const generateToken = require('../utils/generateToken');
+import asyncHandler from 'express-async-handler';
+import User from '../models/User.js';
+import generateToken from '../utils/generateToken.js';
 
 // @desc    Register new user
 // @route   POST /api/auth/signup
 // @access  Public
-const signup = asyncHandler(async (req, res) => {
+export const signup = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
   // Validation
@@ -46,7 +46,7 @@ const signup = asyncHandler(async (req, res) => {
 // @desc    Authenticate a user
 // @route   POST /api/auth/login
 // @access  Public
-const login = asyncHandler(async (req, res) => {
+export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
   // Check for user email
@@ -69,7 +69,7 @@ const login = asyncHandler(async (req, res) => {
 // @desc    Get user profile
 // @route   GET /api/auth/profile
 // @access  Private
-const getProfile = asyncHandler(async (req, res) => {
+export const getProfile = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id).populate('enrolledCourses');
 
   if (user) {
@@ -89,7 +89,7 @@ const getProfile = asyncHandler(async (req, res) => {
 // @desc    Update user profile
 // @route   PUT /api/auth/profile
 // @access  Private
-const updateProfile = asyncHandler(async (req, res) => {
+export const updateProfile = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
 
   if (user) {
@@ -114,10 +114,3 @@ const updateProfile = asyncHandler(async (req, res) => {
     throw new Error('User not found');
   }
 });
-
-module.exports = {
-  signup,
-  login,
-  getProfile,
-  updateProfile,
-};

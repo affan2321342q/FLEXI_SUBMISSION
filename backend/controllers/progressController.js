@@ -1,6 +1,6 @@
-const asyncHandler = require('express-async-handler');
-const Progress = require('../models/Progress');
-const Course = require('../models/Course');
+import asyncHandler from 'express-async-handler';
+import Progress from '../models/Progress.js';
+import Course from '../models/Course.js';
 
 // @desc    Get user progress for a course
 // @route   GET /api/progress/:courseId
@@ -95,8 +95,7 @@ const resetCourseProgress = asyncHandler(async (req, res) => {
     throw new Error('Progress not found');
   }
 });
-
-module.exports = {
+export {
   getCourseProgress,
   markLessonComplete,
   getMyCoursesProgress,

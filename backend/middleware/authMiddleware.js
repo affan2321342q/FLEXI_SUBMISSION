@@ -1,8 +1,8 @@
-const jwt = require('jsonwebtoken');
-const asyncHandler = require('express-async-handler');
-const User = require('../models/User');
+import jwt from 'jsonwebtoken';
+import asyncHandler from 'express-async-handler';
+import User from '../models/User.js';
 
-const protect = asyncHandler(async (req, res, next) => {
+export const protect = asyncHandler(async (req, res, next) => {
   let token;
 
   if (
@@ -39,7 +39,7 @@ const protect = asyncHandler(async (req, res, next) => {
 });
 
 // Admin middleware
-const admin = (req, res, next) => {
+export const admin = (req, res, next) => {
   if (req.user && req.user.role === 'admin') {
     next();
   } else {
@@ -49,7 +49,7 @@ const admin = (req, res, next) => {
 };
 
 // Instructor middleware
-const instructor = (req, res, next) => {
+export const instructor = (req, res, next) => {
   if (req.user && (req.user.role === 'instructor' || req.user.role === 'admin')) {
     next();
   } else {
@@ -57,5 +57,3 @@ const instructor = (req, res, next) => {
     throw new Error('Not authorized as an instructor');
   }
 };
-
-module.exports = { protect, admin, instructor };

@@ -1,17 +1,22 @@
 import express from "express";
-import Course from "../models/Course.js"; // adjust the path if your model is elsewhere
+import {
+  getCourses,
+  getCourseById,
+  createCourse,
+  updateCourse,
+  deleteCourse,
+  enrollCourse,
+} from "../controllers/courseController.js";
+import { protect, instructor } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// GET all courses
-router.get("/", async (req, res) => {
-  try {
-    const courses = await Course.find();
-    res.json(courses);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Server error fetching courses" });
-  }
-});
+router.route("/").get(getCourses).post(protect, instructor, createCourse);
+router
+  .route("/:id")
+  .get(getCourseById)
+  .put(protect, instructor, updateCourse)
+  .delete(protect, instructor, deleteCourse);
+router.route("/:id/enroll").post(protect, enrollCourse);
 
 export default router;
