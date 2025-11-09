@@ -1,3 +1,7 @@
+# FLEXI_SUBMISSION
+
+THIS IS MY REPO
+
 # E-Learning Platform (Fullstack Starter)
 
 ## Overview
@@ -29,5 +33,4 @@ See the repo's `fullstack-auth-app/` structure (frontend, backend).
 - Payment integration (Stripe/PayPal)
 - Role-based routes (instructor/admin)
 - Add UI library (Tailwind / Material UI) and polished pages
-# FLEXI_FINAL_SUBMISSION
-# FLEXI_FINAL_SUBMISSION
+    
